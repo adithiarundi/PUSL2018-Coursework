@@ -15,3 +15,8 @@ def simulation(n):
         if d <= 1: #To check whether the arrow hits inside the circle with the radius = 1
             hit_count += 1
     return hit_count
+
+exact_probability = math.pi / 4 #Calculates the probability of a hit where P(hits) = Area of the circle / Area of the square = pi / 4
+print("The theoretical probability of a hit (pi/4): ",exact_probability)
+print()
+
