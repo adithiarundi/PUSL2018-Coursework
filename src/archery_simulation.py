@@ -87,5 +87,7 @@ for n in trials:
     print("Error compared to real pi value: ", abs(pi - math.pi))
     print()
 
-
+scatter_plot()
+convergence_plot()
+print("Saved as: archery_scatter.png and pi_convergence.png")
 
