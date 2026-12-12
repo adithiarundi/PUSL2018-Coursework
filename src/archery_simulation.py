@@ -5,6 +5,11 @@ import random
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import os
+
+script_dir = os.path.dirname(os.path.abspath(__file__))
+plots_dir = os.path.join(script_dir, "..", "results", "plots")
+os.makedirs(plots_dir, exist_ok = True)
 
 def simulation(n):
     hit_count = 0
@@ -45,7 +50,7 @@ def scatter_plot(n = 3000):
     ax.set_ylabel("y (m)")
     ax.legend(loc = "upper right", fontsize = 9)
     fig.tight_layout()
-    fig.savefig("results/plots/archery_scatter.png", dpi = 150)
+    fig.savefig(os.path.join(plots_dir, "archery_scatter.png"), dpi = 150)
     plt.close(fig)
 
 #Plot 2 for the estimation of Pi
@@ -62,7 +67,7 @@ def convergence_plot():
     ax.grid(True, alpha = 0.3)
     ax.legend()
     fig.tight_layout()
-    fig.savefig("results/plots/pi_convergence.png", dpi = 150)
+    fig.savefig(os.path.join(plots_dir, "pi_convergence.png"), dpi = 150)
     plt.close(fig)
 
 exact_probability = math.pi / 4 #Calculates the probability of a hit where P(hits) = Area of the circle / Area of the square = pi / 4
