@@ -48,6 +48,23 @@ def scatter_plot(n = 3000):
     fig.savefig("archery_scatter.png", dpi = 150)
     plt.close(fig)
 
+#Plot 2 for the estimation of Pi
+def convergence_plot():
+    fig, ax = plt.subplots(figsize = (7, 4.5))
+    ax.plot(trials, pi_estimates, "o-", color = "tab:blue", label = "Estimated Pi")
+    ax.axhline(math.pi, color = "tab:red", linestyle = "--", label = f"Exact Pi = {math.pi:.5f}")
+    for n, p in zip(trials, pi_estimates):
+        ax.annotate(f"{p:.4f}", (n,p), textcoords = "pffset points", xytext = (0, 8), ha = "center", fontsize = 9)
+    ax.set_xscale("log")
+    ax.set_xlabel("Number pf trials N (log scale)")
+    ax.set_ylabel("Estimated value of Pi")
+    ax.set_title("Monte Carlo estimate of Pi converging with N")
+    ax.grid(True, alpha = 0.3)
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig("pi_convergence.png", dpi = 150)
+    plt.close(fig)
+
 exact_probability = math.pi / 4 #Calculates the probability of a hit where P(hits) = Area of the circle / Area of the square = pi / 4
 print("The theoretical probability of a hit (pi/4): ",exact_probability)
 print()
