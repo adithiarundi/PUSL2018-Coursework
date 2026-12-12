@@ -29,3 +29,11 @@ for n in trials:
     probability = hits / n
     pi = 4 * probability
     pi_estimates.append(pi)
+
+    print("Number of total arrows: ", n)
+    print("Total number of successful hits: ", hits)
+    print("Total number of missed arrows: ", misses)
+    print("Probability of a hit (estimation): ",probability)
+    print("The pi value: ",pi)
+    print("Error compared to real pi value: ", abs(pi - math.pi))
+    print()
