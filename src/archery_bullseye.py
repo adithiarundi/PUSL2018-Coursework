@@ -1,4 +1,3 @@
-# Task 1 modified (r = 0.5)
 #Main Archery Monte Carlo Simulation to get the hits and misses
 import math
 import random
@@ -60,7 +59,56 @@ def scatter_plot(n = 3000):
     fig.savefig("results/plots/archery_scatter.png", dpi = 150)
     plt.close(fig)
 
-#Plot 2 for the estimation of Pi
+#Plot 2 to illustrate hits and misses r = 0.5
+def small_bullseye_scatter_plot(n=3000):
+    hits_x = []
+    hits_y = []
+    misses_x = []
+    misses_y = []
+
+    for i in range(n):
+        x = random.uniform(-1, 1)
+        y = random.uniform(-1, 1)
+
+        d = math.sqrt(x**2 + y**2)
+
+        if d <= 0.5:
+            hits_x.append(x)
+            hits_y.append(y)
+        else:
+            misses_x.append(x)
+            misses_y.append(y)
+
+    plt.figure(figsize=(7, 7))
+
+    plt.scatter(misses_x, misses_y, color="lightcoral",
+                s=5, label="Misses")
+
+    plt.scatter(hits_x, hits_y, color="blue",
+                s=5, label="Hits")
+
+    circle = plt.Circle((0, 0), 0.5, fill=False,
+                        color="black", linewidth=2)
+
+    plt.gca().add_patch(circle)
+
+    plt.xlim(-1, 1)
+    plt.ylim(-1, 1)
+    plt.xlabel("X")
+    plt.ylabel("Y")
+    plt.title("Monte Carlo Archery Simulation (r = 0.5)")
+    plt.legend()
+    plt.grid(True)
+
+    plt.savefig("results/plots/small_bullseye_scatter.png",
+                dpi=300, bbox_inches="tight")
+
+    plt.close()
+
+    print("Small bullseye scatter plot saved!")
+
+
+#Plot 3 for the estimation of Pi
 def convergence_plot():
     fig, ax = plt.subplots(figsize = (7, 4.5))
     ax.plot(trials, pi_estimates, "o-", color = "tab:blue", label = "Estimated Pi")
@@ -134,10 +182,6 @@ for n in trials:
     print("Estimated Pi:", pi_estimate)
     print("Error:", abs(pi_estimate - math.pi))
 
-
-scatter_plot()
-convergence_plot()
-
 small_probability = math.pi / 16 #Calculates the probability of a hit where P(hits) = Area of the small circle / Area of the square = pi / 16
 print("\n=============================================================================")
 print("SMALLER BULLSEYE SIMULATION")
@@ -166,3 +210,7 @@ for n in small_trials:
 #calculates the absolute difference between your estimated π and the actual π.
 #       eg : 2.928 - 3.14159 = 0.21359
 #            That's the numerical error you want to display.   
+
+scatter_plot()
+convergence_plot()
+small_bullseye_scatter_plot()
