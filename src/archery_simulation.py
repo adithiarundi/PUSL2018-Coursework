@@ -36,7 +36,7 @@ def scatter_plot(n = 3000):
     fig, ax = plt.subplots(figsize = (6,6))
     ax.scatter(hit_x, hit_y, s = 4, color = "tab:green", label = f"Hit ({len(hit_x)})")
     ax.scatter(miss_x, miss_y, s = 4, color = "tab:red", label = f"Miss ({len(miss_x)})")
-    ax.add_patch(plt.Circle((0,0), 1, fill = Fale, color = "black", linewidth = 1.5))
+    ax.add_patch(plt.Circle((0,0), 1, fill = False, color = "black", linewidth = 1.5))
     ax.set_xlim(-1,1)
     ax.set_ylim(-1,1)
     ax.set_aspect("equal")
@@ -45,7 +45,7 @@ def scatter_plot(n = 3000):
     ax.set_ylabel("y (m)")
     ax.legend(loc = "upper right", fontsize = 9)
     fig.tight_layout()
-    fig.savefig("archery_scatter.png", dpi = 150)
+    fig.savefig("results/plots/archery_scatter.png", dpi = 150)
     plt.close(fig)
 
 #Plot 2 for the estimation of Pi
@@ -54,15 +54,15 @@ def convergence_plot():
     ax.plot(trials, pi_estimates, "o-", color = "tab:blue", label = "Estimated Pi")
     ax.axhline(math.pi, color = "tab:red", linestyle = "--", label = f"Exact Pi = {math.pi:.5f}")
     for n, p in zip(trials, pi_estimates):
-        ax.annotate(f"{p:.4f}", (n,p), textcoords = "pffset points", xytext = (0, 8), ha = "center", fontsize = 9)
+        ax.annotate(f"{p:.4f}", (n,p), textcoords = "offset points", xytext = (0, 8), ha = "center", fontsize = 9)
     ax.set_xscale("log")
-    ax.set_xlabel("Number pf trials N (log scale)")
+    ax.set_xlabel("Number of trials N (log scale)")
     ax.set_ylabel("Estimated value of Pi")
     ax.set_title("Monte Carlo estimate of Pi converging with N")
     ax.grid(True, alpha = 0.3)
     ax.legend()
     fig.tight_layout()
-    fig.savefig("pi_convergence.png", dpi = 150)
+    fig.savefig("results/plots/pi_convergence.png", dpi = 150)
     plt.close(fig)
 
 exact_probability = math.pi / 4 #Calculates the probability of a hit where P(hits) = Area of the circle / Area of the square = pi / 4
