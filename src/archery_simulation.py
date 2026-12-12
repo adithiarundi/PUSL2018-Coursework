@@ -20,3 +20,6 @@ exact_probability = math.pi / 4 #Calculates the probability of a hit where P(hit
 print("The theoretical probability of a hit (pi/4): ",exact_probability)
 print()
 
+trials = [1000, 10000, 100000, 1000000]
+pi_estimates = []
+
