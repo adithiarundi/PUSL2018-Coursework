@@ -5,3 +5,13 @@ import random
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+def simulation(n):
+    hit_count = 0
+    for i in range(n):
+        x = random.uniform(-1,1) #As it is given as -1 < x < 1
+        y = random.uniform(-1,1) #As it is given as -1 < y < 1
+        d = math.sqrt(x**2 + y**2) #"d" is the distance between the center (0,0) and the landing point of the arrow
+        if d <= 1: #To check whether the arrow hits inside the circle with the radius = 1
+            hit_count += 1
+    return hit_count
