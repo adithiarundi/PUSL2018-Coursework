@@ -23,3 +23,9 @@ print()
 trials = [1000, 10000, 100000, 1000000]
 pi_estimates = []
 
+for n in trials:
+    hits = simulation(n)
+    misses = n - hits
+    probability = hits / n
+    pi = 4 * probability
+    pi_estimates.append(pi)
