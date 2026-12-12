@@ -1,1 +1,7 @@
-# Task 1 main (r = 1), N = 1K–1000K, 10 runs
+#Main Archery Monte Carlo Simulation to get the hits and misses
+
+import math
+import random
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
